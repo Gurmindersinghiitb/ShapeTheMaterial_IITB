@@ -1,15 +1,31 @@
 main:
   - title: "Home"
     url: /
+
   - title: "Research"
     url: /research/
+
   - title: "People"
     url: /people/
+
+  - title: "Publications"
+    url: /publications/
+
   - title: "Projects"
     url: /projects/
+
   - title: "Facilities"
     url: /facilities/
+
+  - title: "Innovation"
+    url: /innovation/
+
+  - title: "Teaching"
+    url: /teaching/
+
   - title: "News"
     url: /news/
+
   - title: "Join us"
     url: /join/
+
