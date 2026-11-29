@@ -1,36 +1,16 @@
 ---
-layout: archive
+layout: single
 title: "Publications"
 permalink: /publications/
-author_profile: true
+author_profile: false
 ---
-
-{% if site.author.googlescholar %}
-  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
-{% endif %}
-
-{% include base_path %}
-
-<!-- New style rendering if publication categories are defined -->
-{% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include archive-single.html %}
-    {% endfor %}
-  {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html %}
-  {% endfor %}
-{% endif %}
-
-
-
+<p>Journal publications listed in the updated academic CV (2017–2025).</p>
+<label for="pub-search">Search titles and journals</label>
+<input id="pub-search" type="search" placeholder="e.g. sintering, zirconia, Acta Materialia">
+<label for="pub-year">Publication year</label>
+<select id="pub-year"><option value="">All years</option>{% assign years = site.data.stm_publications | map: "year" | uniq %}{% for year in years %}<option>{{ year }}</option>{% endfor %}</select>
+<p id="pub-count" aria-live="polite">{{ site.data.stm_publications.size }} publications</p>
+<ol id="pub-list">{% for p in site.data.stm_publications %}<li data-year="{{ p.year }}" style="padding:12px 0;border-bottom:1px solid #ddd"><strong>{{ p.title | escape }}</strong><br><em>{{ p.journal | escape }}</em> · {{ p.year }}</li>{% endfor %}</ol>
+<script>
+(function(){const q=document.getElementById('pub-search'),y=document.getElementById('pub-year'),rows=[...document.querySelectorAll('#pub-list li')];function filter(){let n=0;rows.forEach(r=>{const show=(!y.value||r.dataset.year===y.value)&&r.textContent.toLowerCase().includes(q.value.trim().toLowerCase());r.hidden=!show;if(show)n++});document.getElementById('pub-count').textContent=n+' publications'}q.addEventListener('input',filter);y.addEventListener('change',filter)})();
+</script>
